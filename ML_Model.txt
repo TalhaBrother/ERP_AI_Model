@@ -1,0 +1,14 @@
+http://localhost:5164/swagger
+
+Rank,Loom ID,Production (Meters),Avg. Effc%,Run Time (Min),Stop Time (Min),Mech. Fault (Min),External Fault (Min),Reliability Rank
+1,#9,566m,89.1%,"1,283",157,45,112,Gold
+2,#10,412m,85.4%,"1,230",210,30,180,Silver
+3,#13,367m,81.0%,"1,166",274,90,184,Bronze
+4,#8,520m,76.5%,"1,101",339,60,279,Stable
+5,#12,0m,0.0%,0,"1,440","1,440",0,Down
+
+$$Expected\ Production = \left( \frac{RPM \times 60 \times 24 \times Efficiency\%}{Picks\ per\ Meter} \right)$$
+
+$$Score = (Efficiency \times 0.6) - (Internal\ Failures \times 0.4)$$
+
+$$Score = \frac{Run\ Time}{1440} - \left( \frac{Mech.\ Stop\ Time \times 1.5}{1440} \right)$$

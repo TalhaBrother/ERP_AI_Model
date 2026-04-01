@@ -1,0 +1,5 @@
+# 1. Initialize the node project
+npm init -y
+
+# 2. Install the necessary libraries
+npm install whatsapp-web.js qrcode-terminal express

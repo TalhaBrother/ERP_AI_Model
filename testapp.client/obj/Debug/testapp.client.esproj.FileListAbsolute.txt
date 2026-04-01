@@ -1,0 +1,2 @@
+C:\Users\Dell\source\repos\testapp\testapp.client\obj\Debug\testapp.client.esproj.CoreCompileInputs.cache
+D:\Coding\React_and_ASP_Projects\testapp\testapp.client\obj\Debug\testapp.client.esproj.CoreCompileInputs.cache
