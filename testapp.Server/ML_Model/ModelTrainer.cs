@@ -1,47 +1,4 @@
-﻿//using Microsoft.ML;
-//using testapp.Server.Models;
-//using static System.Runtime.InteropServices.JavaScript.JSType;
-//namespace testapp.Server.ML_Model
-//{
-//    public class ModelTrainer
-//    {
-//        public void TrainModel()
-//        {
-
-//            var mlContext = new MLContext(seed:0);
-
-//            var mlFolder = Path.Combine(AppContext.BaseDirectory, "ML");
-//            var dataPath = Path.Combine(mlFolder, "data.csv");
-//            var modelPath = Path.Combine(mlFolder, "model.zip");
-
-//            // Load data
-//            var data = mlContext.Data.LoadFromTextFile<OrderData>(
-//                "D:\\Coding\\React_and_ASP_Projects\\testapp\\testapp.Server\\bin\\Debug\\net10.0\\ML\\data.csv",
-//                hasHeader: true,
-//                separatorChar: ','
-//            );
-
-//            // Convert categorical → numeric
-//            var pipeline = mlContext.Transforms.Categorical.OneHotEncoding("Priority")
-//                .Append(mlContext.Transforms.Categorical.OneHotEncoding("MaterialType"))
-//                .Append(mlContext.Transforms.Concatenate("Features",
-//                    "OrderSize", "Workers", "Priority", "MaterialType"))
-
-//                .Append(mlContext.Regression.Trainers.Sdca(
-//                    labelColumnName:"Label"));
-
-//            // Train model
-//            var model = pipeline.Fit(data);
-
-//            // Save model
-//            mlContext.Model.Save(model, data.Schema, modelPath);
-//        }
-//    }
-//}
-
-
-
-using Microsoft.ML;
+﻿using Microsoft.ML;
 using testapp.Server.Models;
 
 namespace testapp.Server.ML_Model
@@ -76,11 +33,14 @@ namespace testapp.Server.ML_Model
             // 4. Build Pipeline
             // We include LoomID and Shift Runtimes as features because they directly affect production.
             var pipeline = mlContext.Transforms.Concatenate("Features",
-                    "Day",
+                   "Day",
                     "LoomID",
                     "RunShiftA",
                     "RunShiftB",
-                    "RunShiftC")
+                    "RunShiftC",
+                    "TotalRunTime",
+                    "Efficiency",
+                    "TotalStopTime")
                 .Append(mlContext.Regression.Trainers.FastTree(
                     labelColumnName: "Label",
                     numberOfLeaves: 20,
@@ -96,6 +56,7 @@ namespace testapp.Server.ML_Model
             // Output metrics to help you see how accurate the model is
             Console.WriteLine($"Accuracy (R-Squared): {metrics.RSquared:0.##}");
             Console.WriteLine($"Mean Absolute Error: {metrics.MeanAbsoluteError:0.##} meters");
+            Console.WriteLine($"RMSE: {metrics.RootMeanSquaredError:F4}");
 
             // 7. Save Model
             mlContext.Model.Save(model, data.Schema, modelPath);

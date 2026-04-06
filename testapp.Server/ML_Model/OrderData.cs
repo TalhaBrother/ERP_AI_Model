@@ -7,20 +7,29 @@ namespace testapp.Server.Models
         [LoadColumn(0)]
         public float Day { get; set; }
 
-        [LoadColumn(2)] // Index 2 is Loom ID
+        [LoadColumn(1)] // Index 2 is Loom ID
         public float LoomID { get; set; }
 
-        [LoadColumn(3)] // Index 3 is Production (Target)
+        [LoadColumn(2)] 
         [ColumnName("Label")]
         public float Production { get; set; }
 
-        [LoadColumn(6)] // Index 6 is Run Shift A
+        [LoadColumn(3)]
+        public float Efficiency { get; set; }
+
+        [LoadColumn(4)] 
+        public float TotalRunTime { get; set; }
+
+        [LoadColumn(5)] 
         public float RunShiftA { get; set; }
 
-        [LoadColumn(7)] // Index 7 is Run Shift B
+        [LoadColumn(6)] 
         public float RunShiftB { get; set; }
 
-        [LoadColumn(8)] // Index 8 is Run Shift C
+        [LoadColumn(7)] 
         public float RunShiftC { get; set; }
+
+        [LoadColumn(8)]
+        public float TotalStopTime { get; set; }
     }
 }

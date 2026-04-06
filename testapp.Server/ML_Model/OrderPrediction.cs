@@ -5,6 +5,6 @@ namespace testapp.Server.Models
     public class OrderPrediction
     {
         [ColumnName("Score")]
-        public float EstimatedProduction { get; set; }
+        public float Score { get; set; }
     }
 }

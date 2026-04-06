@@ -3,6 +3,7 @@ using Microsoft.ML;
 using System.Text;
 using testapp.Server.ML_Model;
 using testapp.Server.Models;
+using System.Text.Json;
 
 namespace testapp.Server.Controllers
 {
@@ -10,11 +11,17 @@ namespace testapp.Server.Controllers
     [Route("[controller]")]
     public class WeatherForecastController : ControllerBase
     {
+        private readonly IHttpClientFactory _httpClientFactory;
+        private readonly IConfiguration _configuration;
         private static readonly string[] Summaries =
         [
             "Freezing", "Bracing", "Chilly", "Cool", "Mild", "Warm", "Balmy", "Hot", "Sweltering", "Scorching"
         ];
-
+        public WeatherForecastController(IHttpClientFactory httpClientFactory, IConfiguration configuration)
+        {
+            _httpClientFactory = httpClientFactory; // Assigns the injected service to your field
+            _configuration = configuration;         // Assigns the config to your field
+        }
         [HttpGet(Name = "GetWeatherForecast")]
         public IEnumerable<WeatherForecast> Get()
         {
@@ -53,7 +60,7 @@ namespace testapp.Server.Controllers
             var sb = new StringBuilder();
 
             // 1. Added "Day" column to the header
-            sb.AppendLine("Day,Rank,Loom ID,Production (Meters),Efficiency,Total Run Time (Min),Run Shift A (Min),Run Shift B (Min),Run Shift C (Min),Total Stop Time (Min)");
+            sb.AppendLine("Day,Loom ID,Production (Meters),Efficiency,Total Run Time (Min),Run Shift A (Min),Run Shift B (Min),Run Shift C (Min),Total Stop Time (Min)");
 
             for (int day = 1; day <= 30; day++) // Outer Loop for Days
             {
@@ -82,7 +89,7 @@ namespace testapp.Server.Controllers
                     int production = (int)((rpm * totalRun) / 1600);
 
                     // 4. Append row with Day number
-                    sb.AppendLine($"{day},{i},{i},{production},{finalEff:F2},{totalRun},{runA},{runB},{runC},{totalStop}");
+                    sb.AppendLine($"{day},{i},{production},{finalEff:F2},{totalRun},{runA},{runB},{runC},{totalStop}");
                 }
             }
 
@@ -94,87 +101,7 @@ namespace testapp.Server.Controllers
             return Ok(new { message = "30-Day History Generated!", rows = 168 * 30, path = path });
         }
 
-        //[HttpPost("generate-data")]
-        //public IActionResult GenerateData()
-        //{
-        //    var random = new Random(42);
-        //    var sb = new StringBuilder();
-
-        //    // Header exactly as your Excel
-        //    sb.AppendLine("Rank,Loom ID,Production (Meters),Efficiency,Total Run Time (Min),Run Shift A (Min),Run Shift B (Min),Run Shift C (Min),Total Stop Time (Min)");
-
-        //    for (int i = 1; i <= 168; i++)
-        //    {
-        //        // 1. Set Loom Performance Tier
-        //        double baseEfficiency = (i <= 60) ? 0.90 : (i <= 130) ? 0.75 : 0.50;
-        //        int rpm = (i <= 60) ? 650 : 600; // Better looms run faster
-        //        if (i > 160) baseEfficiency = 0; // Down looms
-
-        //        // 2. Simulate Shift Runtimes (480 mins per shift)
-        //        int runA = (int)(480 * (baseEfficiency + (random.NextDouble() * 0.1 - 0.05)));
-        //        int runB = (int)(480 * (baseEfficiency + (random.NextDouble() * 0.1 - 0.05)));
-        //        int runC = (int)(480 * (baseEfficiency + (random.NextDouble() * 0.1 - 0.05)));
-
-        //        // Ensure no negative runtime
-        //        runA = Math.Max(0, runA); runB = Math.Max(0, runB); runC = Math.Max(0, runC);
-
-        //        int totalRun = runA + runB + runC;
-        //        int totalStop = 1440 - totalRun;
-        //        double finalEff = (totalRun / 1440.0) * 100;
-
-        //        // 3. Calculate Production (Picks calculation)
-        //        // Production = (RPM * Minutes) / Picks Per Meter (assumed 1600)
-        //        int production = (int)((rpm * totalRun) / 1600);
-
-        //        sb.AppendLine($"{i},#{i},{production}m,{finalEff:F2}%,{totalRun},{runA},{runB},{runC},{totalStop}");
-        //    }
-
-        //    var mlFolder = Path.Combine(AppContext.BaseDirectory, "ML");
-        //    Directory.CreateDirectory(mlFolder);
-        //    var path = Path.Combine(mlFolder, "data.csv");
-
-        //    System.IO.File.WriteAllText(path, sb.ToString());
-
-        //    return Ok(new
-        //    {
-        //        message = "data.csv generated with 2000 rows!",
-        //        savedAt = path
-        //    });
-        //}
-
-
-        //[HttpPost("generate-data")]
-        //public IActionResult GenerateData()
-        //{
-        //    var random = new Random(42);
-        //    var sb = new StringBuilder();
-        //    sb.AppendLine("Day,Production");
-
-        //    for (int i = 1; i <= 2000; i++)
-        //    {
-        //        float day = i;
-
-        //        // Simulate realistic production numbers
-        //        float baseProduction = 10000;
-        //        float growth = i * 10;                              // slight growth each day
-        //        float noise = random.Next(-500, 500);              // random variation
-        //        float production = baseProduction + growth + noise;
-
-        //        sb.AppendLine($"{day},{production}");
-        //    }
-
-        //    var mlFolder = Path.Combine(AppContext.BaseDirectory, "ML");
-        //    Directory.CreateDirectory(mlFolder);
-        //    var path = Path.Combine(mlFolder, "data.csv");
-
-        //    System.IO.File.WriteAllText(path, sb.ToString());
-
-        //    return Ok(new
-        //    {
-        //        message = "data.csv generated with 2000 rows!",
-        //        savedAt = path
-        //    });
-        //}
+       
         [HttpGet("paths")]
         public IActionResult GetPaths()
         {
@@ -186,70 +113,272 @@ namespace testapp.Server.Controllers
                 currentDirectory = Directory.GetCurrentDirectory()
             });
         }
-        [HttpPost("predict")]
-        public IActionResult Predict([FromBody] OrderData input)
+        //[HttpPost("predict")]
+        //public IActionResult Predict([FromBody] OrderData input)
+        //{
+        //    var mlContext = new MLContext();
+        //    var modelPath = Path.Combine(AppContext.BaseDirectory, "ML", "production_model.zip");
+        //    var model = mlContext.Model.Load(modelPath, out var schema);
+        //    var engine = mlContext.Model.CreatePredictionEngine<OrderData, OrderPrediction>(model);
+
+        //    var prediction = engine.Predict(input);
+
+        //    return Ok(new
+        //    {
+        //        day = input.Day,
+        //        Estimated_Production = prediction.EstimatedProduction
+        //    });
+        //}
+       
+
+        //[HttpPost("predict-order-completion")]
+        //// FIX 1: Change return type to Task<IActionResult> for async methods
+        //public async Task<IActionResult> PredictCompletion([FromBody] OrderTotalRequest request)
+        //{
+        //    var mlContext = new MLContext();
+        //    var modelPath = Path.Combine(AppContext.BaseDirectory, "ML", "production_model.zip");
+
+        //    if (!System.IO.File.Exists(modelPath)) return BadRequest("Model not trained.");
+
+        //    ITransformer model = mlContext.Model.Load(modelPath, out var schema);
+        //    var engine = mlContext.Model.CreatePredictionEngine<OrderData, OrderPrediction>(model);
+
+        //    float totalDailyFleetProduction = 0;
+        //    int totalActiveLooms = 0;
+
+        //    for (int i = 1; i <= 168; i++)
+        //    {
+        //        var loomInput = new OrderData { /* ... your logic ... */ };
+        //        var prediction = engine.Predict(loomInput);
+        //        if (prediction.EstimatedProduction > 1)
+        //        {
+        //            totalDailyFleetProduction += prediction.EstimatedProduction;
+        //            totalActiveLooms++;
+        //        }
+        //    }
+
+        //    // FIX 2: Define variables before using them in the string
+        //    double daysRequired = request.TargetMeters / totalDailyFleetProduction;
+        //    var dailyCap = Math.Round(totalDailyFleetProduction);
+        //    var estHours = Math.Round(daysRequired * 24, 1);
+
+        //    string whatsappMessage = $"📊 *Hantex Order Prediction*\n\n" +
+        //                     $"🎯 *Target:* {request.TargetMeters} meters\n" +
+        //                     $"🏗️ *Daily Capacity:* {dailyCap} m/day\n" +
+        //                     $"⚙️ *Active Looms:* {totalActiveLooms}\n" +
+        //                     $"⏳ *Est. Completion:* {Math.Round(daysRequired, 2)} Days ({estHours} hours)";
+
+        //    string groupId = _configuration["WhatsAppSettings:GroupId"];
+
+        //    try
+        //    {
+        //        var client = _httpClientFactory.CreateClient();
+        //        var payload = new { number = groupId, message = whatsappMessage };
+
+        //        // FIX 3: Fix Argument 3 conversion by using the correct StringContent constructor
+        //        // Use "application/json" as a string, it maps to the MediaTypeHeaderValue automatically
+        //        var jsonPayload = JsonSerializer.Serialize(payload);
+        //        var content = new StringContent(jsonPayload, Encoding.UTF8, "application/json");
+
+        //        await client.PostAsync("http://localhost:3000/send-whatsapp", content);
+        //    }
+        //    catch (Exception ex)
+        //    {
+        //        Console.WriteLine($"WhatsApp Sync Failed: {ex.Message}");
+        //    }
+
+        //    return Ok(new
+        //    {
+        //        Target = $"{request.TargetMeters} meters",
+        //        Daily_Factory_Capacity = $"{dailyCap} meters/day",
+        //        Active_Looms_Count = totalActiveLooms,
+        //        Estimated_Days_to_Finish = Math.Round(daysRequired, 2),
+        //        Estimated_Hours = estHours
+        //    });
+        //}
+
+        [HttpPost("get-production-plan")]
+        public async Task<IActionResult> GetProductionPlan([FromBody] ProductionPlanRequest request)
         {
             var mlContext = new MLContext();
             var modelPath = Path.Combine(AppContext.BaseDirectory, "ML", "production_model.zip");
+
+            if (!System.IO.File.Exists(modelPath))
+                return BadRequest("Model not trained yet! Call /train first.");
+
             var model = mlContext.Model.Load(modelPath, out var schema);
             var engine = mlContext.Model.CreatePredictionEngine<OrderData, OrderPrediction>(model);
 
-            var prediction = engine.Predict(input);
+            // Step 1 — decide shifts
+            bool runShiftA = true;
+            bool runShiftB = true;
+            bool runShiftC = request.AllowNightShift;
 
-            return Ok(new
+            // Shift times based on your data generator (480 mins per shift)
+            float shiftATime = runShiftA ? 480 : 0;
+            float shiftBTime = runShiftB ? 480 : 0;
+            float shiftCTime = runShiftC ? 480 : 0;
+            float totalRunTime = shiftATime + shiftBTime + shiftCTime;
+            float totalStopTime = 1440 - totalRunTime;
+            float efficiency = (totalRunTime / 1440f) * 100f;
+
+            // Step 2 — predict production per loom
+            var loomProductions = new Dictionary<int, float>();
+
+            for (int loomId = 1; loomId <= 168; loomId++)
             {
-                day = input.Day,
-                Estimated_Production = prediction.EstimatedProduction
-            });
-        }
-        [HttpPost("predict-order-completion")]
-        public IActionResult PredictCompletion([FromBody] OrderTotalRequest request)
-        {
-            var mlContext = new MLContext();
-            var modelPath = Path.Combine(AppContext.BaseDirectory, "ML", "production_model.zip");
+                if (request.BrokenLooms.Contains(loomId)) continue;
 
-            if (!System.IO.File.Exists(modelPath)) return BadRequest("Model not trained.");
+                var prediction = engine.Predict(new OrderData
+                {
+                    Day = 31,           // next day after training data
+                    LoomID = loomId,
+                    RunShiftA = shiftATime,
+                    RunShiftB = shiftBTime,
+                    RunShiftC = shiftCTime,
+                    TotalRunTime = totalRunTime,
+                    Efficiency = efficiency,
+                    TotalStopTime = totalStopTime
+                });
 
-            ITransformer model = mlContext.Model.Load(modelPath, out var schema);
-            var engine = mlContext.Model.CreatePredictionEngine<OrderData, OrderPrediction>(model);
+                if (prediction.Score > 1)
+                    loomProductions[loomId] = prediction.Score;
+            }
 
-            float totalDailyFleetProduction = 0;
-            int totalActiveLooms = 0;
+            // Step 3 — sort looms best first
+            var sortedLooms = loomProductions
+                .OrderByDescending(x => x.Value)
+                .ToList();
 
-            // 1. Simulate the whole factory for "Tomorrow" (Day 31)
-            for (int i = 1; i <= 168; i++)
+            // Step 4 — select minimum looms needed
+            var selectedLooms = new List<int>();
+            float dailyProduction = 0;
+            float targetMeters = request.TotalMeters;
+
+            if (request.DeadlineDays.HasValue)
             {
-                var loomInput = new OrderData
-                {
-                    Day = 31, // Predicting the next upcoming day
-                    LoomID = i,
-                    RunShiftA = request.PlannedMinutesPerShift,
-                    RunShiftB = request.PlannedMinutesPerShift,
-                    RunShiftC = request.PlannedMinutesPerShift
-                };
+                float metersPerDay = targetMeters / request.DeadlineDays.Value;
 
-                var prediction = engine.Predict(loomInput);
-
-                // Only count looms the model predicts will actually produce something
-                if (prediction.EstimatedProduction > 1)
+                foreach (var loom in sortedLooms)
                 {
-                    totalDailyFleetProduction += prediction.EstimatedProduction;
-                    totalActiveLooms++;
+                    if (dailyProduction >= metersPerDay) break;
+                    selectedLooms.Add(loom.Key);
+                    dailyProduction += loom.Value;
+                }
+            }
+            else
+            {
+                foreach (var loom in sortedLooms)
+                {
+                    selectedLooms.Add(loom.Key);
+                    dailyProduction += loom.Value;
                 }
             }
 
-            // 2. Calculate the Time Required
-            // Days = Total Target / What the whole factory makes in 1 day
-            double daysRequired = request.TargetMeters / totalDailyFleetProduction;
+            // Step 5 — calculate time
+            float estimatedDays = targetMeters / dailyProduction;
+            float estimatedHours = estimatedDays * 24;
+            bool willMeetDeadline = request.DeadlineDays.HasValue
+                ? estimatedDays <= request.DeadlineDays.Value
+                : true;
 
-            return Ok(new
+            // Step 6 — day by day plan
+            var dayByDayPlan = new List<DayPlan>();
+            float cumulative = 0;
+
+            for (int day = 1; day <= Math.Ceiling(estimatedDays); day++)
             {
-                Target = $"{request.TargetMeters} meters",
-                Daily_Factory_Capacity = $"{Math.Round(totalDailyFleetProduction)} meters/day",
-                Active_Looms_Count = totalActiveLooms,
-                Estimated_Days_to_Finish = Math.Round(daysRequired, 2),
-                Estimated_Hours = Math.Round(daysRequired * 24, 1)
+                cumulative += dailyProduction;
+                cumulative = Math.Min(cumulative, targetMeters);
+
+                dayByDayPlan.Add(new DayPlan
+                {
+                    Day = day,
+                    ProductionTarget = MathF.Round(dailyProduction, 0),
+                    CumulativeProduction = MathF.Round(cumulative, 0),
+                    PercentComplete = MathF.Round((cumulative / targetMeters) * 100, 1)
+                });
+            }
+
+            // Step 7 — recommendation
+            string shifts = $"Shift A + Shift B{(runShiftC ? " + Shift C" : "")}";
+            string recommendation = willMeetDeadline
+                ? $"✅ Run {selectedLooms.Count} looms on {shifts} → complete in {MathF.Round(estimatedDays, 1)} days ({MathF.Round(estimatedHours, 0)} hours)"
+                : $"❌ Even with {selectedLooms.Count} looms on {shifts} → takes {MathF.Round(estimatedDays, 1)} days. Deadline missed! Try enabling night shift.";
+
+            //Whatsapp Integration
+            // Build day by day plan text
+            var dayPlanText = new StringBuilder();
+            foreach (var day in dayByDayPlan)
+            {
+                dayPlanText.AppendLine($"  📅 Day {day.Day}: {day.ProductionTarget} m → {day.CumulativeProduction} m cumulative ({day.PercentComplete}%)");
+            }
+
+            // Build looms list text
+            // ✅ Show ALL looms
+            string loomsText = string.Join(", ", selectedLooms);
+
+            string whatsappMessage =
+                $"📊 *Hantex Production Plan*\n" +
+                $"━━━━━━━━━━━━━━━━━━━━\n\n" +
+
+                $"🎯 *Order Details*\n" +
+                $"  • Target: *{request.TotalMeters:N0} meters*\n" +
+                $"  • Deadline: *{(request.DeadlineDays.HasValue ? request.DeadlineDays + " days" : "No deadline")}*\n\n" +
+
+                $"⚙️ *Loom Plan*\n" +
+                $"  • Total Looms to Run: *{selectedLooms.Count}*\n" +
+                $"  • Looms: {loomsText}\n\n" +
+
+                $"🔄 *Shifts*\n" +
+                $"  • Shift A: *{(runShiftA ? "✅ Running" : "❌ Off")}*\n" +
+                $"  • Shift B: *{(runShiftB ? "✅ Running" : "❌ Off")}*\n" +
+                $"  • Shift C (Night): *{(runShiftC ? "✅ Running" : "❌ Off")}*\n\n" +
+
+                $"📈 *Production Estimates*\n" +
+                $"  • Daily Output: *{MathF.Round(dailyProduction, 0):N0} meters/day*\n" +
+                $"  • Est. Days: *{MathF.Round(estimatedDays, 2)} days*\n" +
+                $"  • Est. Hours: *{MathF.Round(estimatedHours, 1)} hours*\n\n" +
+
+                $"📋 *Day by Day Plan*\n" +
+                dayPlanText.ToString() + "\n" +
+
+                $"━━━━━━━━━━━━━━━━━━━━\n" +
+                $"{recommendation}";
+
+            string groupId = _configuration["WhatsAppSettings:GroupId"];
+
+            try
+            {
+                var client = _httpClientFactory.CreateClient();
+                var payload = new { number = groupId, message = whatsappMessage };
+                var jsonPayload = JsonSerializer.Serialize(payload);
+                var content = new StringContent(jsonPayload, Encoding.UTF8, "application/json");
+
+                await client.PostAsync("http://localhost:3000/send-whatsapp", content);
+                Console.WriteLine("✅ WhatsApp message sent!");
+            }
+            catch (Exception ex)
+            {
+                Console.WriteLine($"⚠️ WhatsApp Failed: {ex.Message}");
+            }
+
+            return Ok(new ProductionPlanResponse
+            {
+                TotalLoomsToRun = selectedLooms.Count,
+                LoomsToRun = selectedLooms,
+                RunShiftA = runShiftA,
+                RunShiftB = runShiftB,
+                RunShiftC = runShiftC,
+                DailyProduction = MathF.Round(dailyProduction, 0),
+                EstimatedDays = MathF.Round(estimatedDays, 2),
+                EstimatedHours = MathF.Round(estimatedHours, 1),
+                WillMeetDeadline = willMeetDeadline,
+                Recommendation = recommendation,
+                DayByDayPlan = dayByDayPlan
             });
         }
+   
     }
 }
+

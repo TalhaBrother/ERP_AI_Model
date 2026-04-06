@@ -1,0 +1,9 @@
+# Ignore WhatsApp session data
+.wwebjs_auth/
+.wwebjs_cache/
+# Ignore Node modules
+node_modules/
+# Ignore C# build files
+bin/
+obj/
+appsettings.Development.json

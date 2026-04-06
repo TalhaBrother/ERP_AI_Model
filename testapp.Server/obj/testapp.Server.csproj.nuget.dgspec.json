@@ -1,17 +1,17 @@
 {
   "format": 1,
   "restore": {
-    "D:\\Coding\\React_and_ASP_Projects\\testapp\\testapp.Server\\testapp.Server.csproj": {}
+    "D:\\Coding\\React_and_ASP_Projects\\ERP_Model\\testapp.Server\\testapp.Server.csproj": {}
   },
   "projects": {
-    "D:\\Coding\\React_and_ASP_Projects\\testapp\\testapp.Server\\testapp.Server.csproj": {
+    "D:\\Coding\\React_and_ASP_Projects\\ERP_Model\\testapp.Server\\testapp.Server.csproj": {
       "version": "1.0.0",
       "restore": {
-        "projectUniqueName": "D:\\Coding\\React_and_ASP_Projects\\testapp\\testapp.Server\\testapp.Server.csproj",
+        "projectUniqueName": "D:\\Coding\\React_and_ASP_Projects\\ERP_Model\\testapp.Server\\testapp.Server.csproj",
         "projectName": "testapp.Server",
-        "projectPath": "D:\\Coding\\React_and_ASP_Projects\\testapp\\testapp.Server\\testapp.Server.csproj",
+        "projectPath": "D:\\Coding\\React_and_ASP_Projects\\ERP_Model\\testapp.Server\\testapp.Server.csproj",
         "packagesPath": "C:\\Users\\Dell\\.nuget\\packages\\",
-        "outputPath": "D:\\Coding\\React_and_ASP_Projects\\testapp\\testapp.Server\\obj\\",
+        "outputPath": "D:\\Coding\\React_and_ASP_Projects\\ERP_Model\\testapp.Server\\obj\\",
         "projectStyle": "PackageReference",
         "fallbackFolders": [
           "C:\\Program Files (x86)\\Microsoft Visual Studio\\Shared\\NuGetPackages"

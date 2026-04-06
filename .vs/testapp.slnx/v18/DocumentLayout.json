@@ -1,33 +1,53 @@
 {
   "Version": 1,
-  "WorkspaceRootPath": "D:\\Coding\\React_and_ASP_Projects\\testapp\\",
+  "WorkspaceRootPath": "D:\\Coding\\React_and_ASP_Projects\\ERP_Model\\",
   "Documents": [
     {
-      "AbsoluteMoniker": "D:0:0:{D137AF44-23B1-E51E-B93F-9A019BD8FC8C}|testapp.Server\\testapp.Server.csproj|d:\\coding\\react_and_asp_projects\\testapp\\testapp.server\\controllers\\weatherforecastcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "AbsoluteMoniker": "D:0:0:{D137AF44-23B1-E51E-B93F-9A019BD8FC8C}|testapp.Server\\testapp.Server.csproj|d:\\coding\\react_and_asp_projects\\erp_model\\testapp.server\\.gitignore||{3B902123-F8A7-4915-9F01-361F908088D0}",
+      "RelativeMoniker": "D:0:0:{D137AF44-23B1-E51E-B93F-9A019BD8FC8C}|testapp.Server\\testapp.Server.csproj|solutionrelative:testapp.server\\.gitignore||{3B902123-F8A7-4915-9F01-361F908088D0}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{D137AF44-23B1-E51E-B93F-9A019BD8FC8C}|testapp.Server\\testapp.Server.csproj|d:\\coding\\react_and_asp_projects\\erp_model\\testapp.server\\appsettings.json||{90A6B3A7-C1A3-4009-A288-E2FF89E96FA0}",
+      "RelativeMoniker": "D:0:0:{D137AF44-23B1-E51E-B93F-9A019BD8FC8C}|testapp.Server\\testapp.Server.csproj|solutionrelative:testapp.server\\appsettings.json||{90A6B3A7-C1A3-4009-A288-E2FF89E96FA0}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{D137AF44-23B1-E51E-B93F-9A019BD8FC8C}|testapp.Server\\testapp.Server.csproj|d:\\coding\\react_and_asp_projects\\erp_model\\testapp.server\\controllers\\weatherforecastcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
       "RelativeMoniker": "D:0:0:{D137AF44-23B1-E51E-B93F-9A019BD8FC8C}|testapp.Server\\testapp.Server.csproj|solutionrelative:testapp.server\\controllers\\weatherforecastcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{D137AF44-23B1-E51E-B93F-9A019BD8FC8C}|testapp.Server\\testapp.Server.csproj|d:\\coding\\react_and_asp_projects\\testapp\\testapp.server\\ml_model\\ordertotalrequest.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{D137AF44-23B1-E51E-B93F-9A019BD8FC8C}|testapp.Server\\testapp.Server.csproj|solutionrelative:testapp.server\\ml_model\\ordertotalrequest.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+      "AbsoluteMoniker": "D:0:0:{D137AF44-23B1-E51E-B93F-9A019BD8FC8C}|testapp.Server\\testapp.Server.csproj|d:\\coding\\react_and_asp_projects\\erp_model\\testapp.server\\whatsapp_bridge\\server.js||{14D17961-FE51-464D-9111-C4AF11D7D99A}",
+      "RelativeMoniker": "D:0:0:{D137AF44-23B1-E51E-B93F-9A019BD8FC8C}|testapp.Server\\testapp.Server.csproj|solutionrelative:testapp.server\\whatsapp_bridge\\server.js||{14D17961-FE51-464D-9111-C4AF11D7D99A}"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{D137AF44-23B1-E51E-B93F-9A019BD8FC8C}|testapp.Server\\testapp.Server.csproj|d:\\coding\\react_and_asp_projects\\testapp\\testapp.server\\ml_model\\orderprediction.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "AbsoluteMoniker": "D:0:0:{D137AF44-23B1-E51E-B93F-9A019BD8FC8C}|testapp.Server\\testapp.Server.csproj|d:\\coding\\react_and_asp_projects\\erp_model\\testapp.server\\ml_model\\orderprediction.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
       "RelativeMoniker": "D:0:0:{D137AF44-23B1-E51E-B93F-9A019BD8FC8C}|testapp.Server\\testapp.Server.csproj|solutionrelative:testapp.server\\ml_model\\orderprediction.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{D137AF44-23B1-E51E-B93F-9A019BD8FC8C}|testapp.Server\\testapp.Server.csproj|d:\\coding\\react_and_asp_projects\\testapp\\testapp.server\\ml_model\\orderdata.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "AbsoluteMoniker": "D:0:0:{D137AF44-23B1-E51E-B93F-9A019BD8FC8C}|testapp.Server\\testapp.Server.csproj|d:\\coding\\react_and_asp_projects\\erp_model\\testapp.server\\ml_model\\orderdata.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
       "RelativeMoniker": "D:0:0:{D137AF44-23B1-E51E-B93F-9A019BD8FC8C}|testapp.Server\\testapp.Server.csproj|solutionrelative:testapp.server\\ml_model\\orderdata.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{D137AF44-23B1-E51E-B93F-9A019BD8FC8C}|testapp.Server\\testapp.Server.csproj|d:\\coding\\react_and_asp_projects\\testapp\\testapp.server\\ml_model\\modeltrainer.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "AbsoluteMoniker": "D:0:0:{D137AF44-23B1-E51E-B93F-9A019BD8FC8C}|testapp.Server\\testapp.Server.csproj|d:\\coding\\react_and_asp_projects\\erp_model\\testapp.server\\ml_model\\productionplanresponse.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{D137AF44-23B1-E51E-B93F-9A019BD8FC8C}|testapp.Server\\testapp.Server.csproj|solutionrelative:testapp.server\\ml_model\\productionplanresponse.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{D137AF44-23B1-E51E-B93F-9A019BD8FC8C}|testapp.Server\\testapp.Server.csproj|d:\\coding\\react_and_asp_projects\\erp_model\\testapp.server\\ml_model\\productionplanrequest.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{D137AF44-23B1-E51E-B93F-9A019BD8FC8C}|testapp.Server\\testapp.Server.csproj|solutionrelative:testapp.server\\ml_model\\productionplanrequest.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{D137AF44-23B1-E51E-B93F-9A019BD8FC8C}|testapp.Server\\testapp.Server.csproj|d:\\coding\\react_and_asp_projects\\erp_model\\testapp.server\\ml_model\\modeltrainer.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
       "RelativeMoniker": "D:0:0:{D137AF44-23B1-E51E-B93F-9A019BD8FC8C}|testapp.Server\\testapp.Server.csproj|solutionrelative:testapp.server\\ml_model\\modeltrainer.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{D137AF44-23B1-E51E-B93F-9A019BD8FC8C}|testapp.Server\\testapp.Server.csproj|d:\\coding\\react_and_asp_projects\\testapp\\testapp.server\\program.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "AbsoluteMoniker": "D:0:0:{D137AF44-23B1-E51E-B93F-9A019BD8FC8C}|testapp.Server\\testapp.Server.csproj|d:\\coding\\react_and_asp_projects\\erp_model\\testapp.server\\program.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
       "RelativeMoniker": "D:0:0:{D137AF44-23B1-E51E-B93F-9A019BD8FC8C}|testapp.Server\\testapp.Server.csproj|solutionrelative:testapp.server\\program.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{48B44491-F984-1448-F739-3543BA32EB39}|testapp.client\\testapp.client.esproj|d:\\coding\\react_and_asp_projects\\testapp\\testapp.client\\src\\app.jsx||{14D17961-FE51-464D-9111-C4AF11D7D99A}",
+      "AbsoluteMoniker": "D:0:0:{D137AF44-23B1-E51E-B93F-9A019BD8FC8C}|testapp.Server\\testapp.Server.csproj|d:\\coding\\react_and_asp_projects\\erp_model\\testapp.server\\ml_model\\ordertotalrequest.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{D137AF44-23B1-E51E-B93F-9A019BD8FC8C}|testapp.Server\\testapp.Server.csproj|solutionrelative:testapp.server\\ml_model\\ordertotalrequest.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{48B44491-F984-1448-F739-3543BA32EB39}|testapp.client\\testapp.client.esproj|d:\\coding\\react_and_asp_projects\\erp_model\\testapp.client\\src\\app.jsx||{14D17961-FE51-464D-9111-C4AF11D7D99A}",
       "RelativeMoniker": "D:0:0:{48B44491-F984-1448-F739-3543BA32EB39}|testapp.client\\testapp.client.esproj|solutionrelative:testapp.client\\src\\app.jsx||{14D17961-FE51-464D-9111-C4AF11D7D99A}"
     }
   ],
@@ -38,93 +58,150 @@
       "DocumentGroups": [
         {
           "DockedWidth": 200,
-          "SelectedChildIndex": 5,
+          "SelectedChildIndex": 0,
           "Children": [
             {
               "$type": "Document",
-              "DocumentIndex": 1,
-              "Title": "OrderTotalRequest.cs",
-              "DocumentMoniker": "D:\\Coding\\React_and_ASP_Projects\\testapp\\testapp.Server\\ML_Model\\OrderTotalRequest.cs",
-              "RelativeDocumentMoniker": "testapp.Server\\ML_Model\\OrderTotalRequest.cs",
-              "ToolTip": "D:\\Coding\\React_and_ASP_Projects\\testapp\\testapp.Server\\ML_Model\\OrderTotalRequest.cs",
-              "RelativeToolTip": "testapp.Server\\ML_Model\\OrderTotalRequest.cs",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAUAAAA+AAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-03-29T10:06:45.914Z",
+              "DocumentIndex": 0,
+              "Title": ".gitignore",
+              "DocumentMoniker": "D:\\Coding\\React_and_ASP_Projects\\ERP_Model\\testapp.Server\\.gitignore",
+              "RelativeDocumentMoniker": "testapp.Server\\.gitignore",
+              "ToolTip": "D:\\Coding\\React_and_ASP_Projects\\ERP_Model\\testapp.Server\\.gitignore",
+              "RelativeToolTip": "testapp.Server\\.gitignore",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAgAAAAcAAAAAAAAAA==",
+              "Icon": "00000000-0000-0000-0000-000000000000.000000|iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAAJcEhZcwAADsMAAA7DAcdvqGQAAAF8SURBVDhPjVNLTgJBEG1lwpoFB3GNK9fieA48hD8iwT/ihwgSDAIHgAGXXsEV18CNzL/LquqZdsYM6kteXqcy3fWqpmpNRBgOhyABBEgpAFVKPIMUcYzUyOU\u002BXM/b2qtU3vkSfRjjZTCAMAw1A2LwzdFoBPP5HNqdzuL27n4juibWI\u002BUshBA1DIkhEx9iEorFotgslQqGYbxxAGFEqt1MxmPWJLbLZdZ\u002Bv89q5PMFPiTR6z2zdaxR0fXA0XTBcVywkb4fwHXjRteecIDNQ7UmExVYAdPcxYaqclN46na5WenMKjtlVnTYwcXlVYaDqImW9beD5N/TeGy32QHXm6hZ03ZgiSQHp2fnWQ4oBmJqWSqwAqZpZjt4aLXAD4J0VqyZsmoubfB8H2r1eoaD6NXZ9HcHO\u002BSA3f4AjifXl8rItOETM8ckB9WTWpYD9RdeZ1PWVWAHWXPQaDb59f/w8LiqHeh1pvGkCaP6qB8yXusoxmuNZ7XmII4O9vGuEF86osuDYRkpYQAAAABJRU5ErkJggg==",
+              "WhenOpened": "2026-04-06T14:10:05.071Z",
               "EditorCaption": ""
             },
             {
               "$type": "Document",
-              "DocumentIndex": 5,
-              "Title": "Program.cs",
-              "DocumentMoniker": "D:\\Coding\\React_and_ASP_Projects\\testapp\\testapp.Server\\Program.cs",
-              "RelativeDocumentMoniker": "testapp.Server\\Program.cs",
-              "ToolTip": "D:\\Coding\\React_and_ASP_Projects\\testapp\\testapp.Server\\Program.cs",
-              "RelativeToolTip": "testapp.Server\\Program.cs",
-              "ViewState": "AgIAACAAAAAAAQAAAAAQwCcAAAAZAAAAAAAAAA==",
+              "DocumentIndex": 7,
+              "Title": "ProductionPlanRequest.cs",
+              "DocumentMoniker": "D:\\Coding\\React_and_ASP_Projects\\ERP_Model\\testapp.Server\\ML_Model\\ProductionPlanRequest.cs",
+              "RelativeDocumentMoniker": "testapp.Server\\ML_Model\\ProductionPlanRequest.cs",
+              "ToolTip": "D:\\Coding\\React_and_ASP_Projects\\ERP_Model\\testapp.Server\\ML_Model\\ProductionPlanRequest.cs",
+              "RelativeToolTip": "testapp.Server\\ML_Model\\ProductionPlanRequest.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAcAAAA7AAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-03-18T07:14:16.993Z",
-              "EditorCaption": ""
+              "WhenOpened": "2026-04-04T06:27:05.211Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 9,
+              "Title": "Program.cs",
+              "DocumentMoniker": "D:\\Coding\\React_and_ASP_Projects\\ERP_Model\\testapp.Server\\Program.cs",
+              "RelativeDocumentMoniker": "testapp.Server\\Program.cs",
+              "ToolTip": "D:\\Coding\\React_and_ASP_Projects\\ERP_Model\\testapp.Server\\Program.cs",
+              "RelativeToolTip": "testapp.Server\\Program.cs",
+              "ViewState": "AgIAAAYAAADAZmZmZmYswAwAAAAhAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-03-18T07:14:16.993Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 8,
+              "Title": "ModelTrainer.cs",
+              "DocumentMoniker": "D:\\Coding\\React_and_ASP_Projects\\ERP_Model\\testapp.Server\\ML_Model\\ModelTrainer.cs",
+              "RelativeDocumentMoniker": "testapp.Server\\ML_Model\\ModelTrainer.cs",
+              "ToolTip": "D:\\Coding\\React_and_ASP_Projects\\ERP_Model\\testapp.Server\\ML_Model\\ModelTrainer.cs",
+              "RelativeToolTip": "testapp.Server\\ML_Model\\ModelTrainer.cs",
+              "ViewState": "AgIAADIAAADAmJmZmZktwDsAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-03-18T06:56:00.245Z"
             },
             {
               "$type": "Document",
               "DocumentIndex": 4,
-              "Title": "ModelTrainer.cs",
-              "DocumentMoniker": "D:\\Coding\\React_and_ASP_Projects\\testapp\\testapp.Server\\ML_Model\\ModelTrainer.cs",
-              "RelativeDocumentMoniker": "testapp.Server\\ML_Model\\ModelTrainer.cs",
-              "ToolTip": "D:\\Coding\\React_and_ASP_Projects\\testapp\\testapp.Server\\ML_Model\\ModelTrainer.cs",
-              "RelativeToolTip": "testapp.Server\\ML_Model\\ModelTrainer.cs",
-              "ViewState": "AgIAAEYAAACwzMzMzMwmwEIAAAA+AAAAAAAAAA==",
+              "Title": "OrderPrediction.cs",
+              "DocumentMoniker": "D:\\Coding\\React_and_ASP_Projects\\ERP_Model\\testapp.Server\\ML_Model\\OrderPrediction.cs",
+              "RelativeDocumentMoniker": "testapp.Server\\ML_Model\\OrderPrediction.cs",
+              "ToolTip": "D:\\Coding\\React_and_ASP_Projects\\ERP_Model\\testapp.Server\\ML_Model\\OrderPrediction.cs",
+              "RelativeToolTip": "testapp.Server\\ML_Model\\OrderPrediction.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAcAAAAaAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-03-18T06:56:00.245Z",
-              "EditorCaption": ""
+              "WhenOpened": "2026-03-18T06:49:14.563Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 5,
+              "Title": "OrderData.cs",
+              "DocumentMoniker": "D:\\Coding\\React_and_ASP_Projects\\ERP_Model\\testapp.Server\\ML_Model\\OrderData.cs",
+              "RelativeDocumentMoniker": "testapp.Server\\ML_Model\\OrderData.cs",
+              "ToolTip": "D:\\Coding\\React_and_ASP_Projects\\ERP_Model\\testapp.Server\\ML_Model\\OrderData.cs",
+              "RelativeToolTip": "testapp.Server\\ML_Model\\OrderData.cs",
+              "ViewState": "AgIAABQAAAAAyszMzMw6wCAAAAAwAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-03-18T06:48:05.139Z"
             },
             {
               "$type": "Document",
               "DocumentIndex": 2,
-              "Title": "OrderPrediction.cs",
-              "DocumentMoniker": "D:\\Coding\\React_and_ASP_Projects\\testapp\\testapp.Server\\ML_Model\\OrderPrediction.cs",
-              "RelativeDocumentMoniker": "testapp.Server\\ML_Model\\OrderPrediction.cs",
-              "ToolTip": "D:\\Coding\\React_and_ASP_Projects\\testapp\\testapp.Server\\ML_Model\\OrderPrediction.cs",
-              "RelativeToolTip": "testapp.Server\\ML_Model\\OrderPrediction.cs",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAcAAAAVAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-03-18T06:49:14.563Z",
-              "EditorCaption": ""
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 3,
-              "Title": "OrderData.cs",
-              "DocumentMoniker": "D:\\Coding\\React_and_ASP_Projects\\testapp\\testapp.Server\\ML_Model\\OrderData.cs",
-              "RelativeDocumentMoniker": "testapp.Server\\ML_Model\\OrderData.cs",
-              "ToolTip": "D:\\Coding\\React_and_ASP_Projects\\testapp\\testapp.Server\\ML_Model\\OrderData.cs",
-              "RelativeToolTip": "testapp.Server\\ML_Model\\OrderData.cs",
-              "ViewState": "AgIAAAoAAAAAAAAAAAAwwBoAAAAAAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-03-18T06:48:05.139Z",
-              "EditorCaption": ""
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 0,
               "Title": "WeatherForecastController.cs",
-              "DocumentMoniker": "D:\\Coding\\React_and_ASP_Projects\\testapp\\testapp.Server\\Controllers\\WeatherForecastController.cs",
+              "DocumentMoniker": "D:\\Coding\\React_and_ASP_Projects\\ERP_Model\\testapp.Server\\Controllers\\WeatherForecastController.cs",
               "RelativeDocumentMoniker": "testapp.Server\\Controllers\\WeatherForecastController.cs",
-              "ToolTip": "D:\\Coding\\React_and_ASP_Projects\\testapp\\testapp.Server\\Controllers\\WeatherForecastController.cs",
+              "ToolTip": "D:\\Coding\\React_and_ASP_Projects\\ERP_Model\\testapp.Server\\Controllers\\WeatherForecastController.cs",
               "RelativeToolTip": "testapp.Server\\Controllers\\WeatherForecastController.cs",
-              "ViewState": "AgIAAM0AAABAz8zMzMw1wNMAAAAAAAAAAAAAAA==",
+              "ViewState": "AgIAAGkBAAAA9v//////vz8BAAAAAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
               "WhenOpened": "2026-03-11T11:51:18.405Z",
               "EditorCaption": ""
             },
             {
               "$type": "Document",
+              "DocumentIndex": 3,
+              "Title": "server.js",
+              "DocumentMoniker": "D:\\Coding\\React_and_ASP_Projects\\ERP_Model\\testapp.Server\\WhatsApp_Bridge\\server.js",
+              "RelativeDocumentMoniker": "testapp.Server\\WhatsApp_Bridge\\server.js",
+              "ToolTip": "D:\\Coding\\React_and_ASP_Projects\\ERP_Model\\testapp.Server\\WhatsApp_Bridge\\server.js",
+              "RelativeToolTip": "testapp.Server\\WhatsApp_Bridge\\server.js",
+              "ViewState": "AgIAAAkAAABwZmZmZmYkwAgAAAApAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001646|",
+              "WhenOpened": "2026-04-01T16:58:51.585Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 1,
+              "Title": "appsettings.json",
+              "DocumentMoniker": "D:\\Coding\\React_and_ASP_Projects\\ERP_Model\\testapp.Server\\appsettings.json",
+              "RelativeDocumentMoniker": "testapp.Server\\appsettings.json",
+              "ToolTip": "D:\\Coding\\React_and_ASP_Projects\\ERP_Model\\testapp.Server\\appsettings.json",
+              "RelativeToolTip": "testapp.Server\\appsettings.json",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAoAAAAVAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001642|",
+              "WhenOpened": "2026-04-01T16:54:30.191Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
               "DocumentIndex": 6,
+              "Title": "ProductionPlanResponse.cs",
+              "DocumentMoniker": "D:\\Coding\\React_and_ASP_Projects\\ERP_Model\\testapp.Server\\ML_Model\\ProductionPlanResponse.cs",
+              "RelativeDocumentMoniker": "testapp.Server\\ML_Model\\ProductionPlanResponse.cs",
+              "ToolTip": "D:\\Coding\\React_and_ASP_Projects\\ERP_Model\\testapp.Server\\ML_Model\\ProductionPlanResponse.cs",
+              "RelativeToolTip": "testapp.Server\\ML_Model\\ProductionPlanResponse.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAABcAAAAFAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-04-04T06:32:52.398Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 10,
+              "Title": "OrderTotalRequest.cs",
+              "DocumentMoniker": "D:\\Coding\\React_and_ASP_Projects\\ERP_Model\\testapp.Server\\ML_Model\\OrderTotalRequest.cs",
+              "RelativeDocumentMoniker": "testapp.Server\\ML_Model\\OrderTotalRequest.cs",
+              "ToolTip": "D:\\Coding\\React_and_ASP_Projects\\ERP_Model\\testapp.Server\\ML_Model\\OrderTotalRequest.cs",
+              "RelativeToolTip": "testapp.Server\\ML_Model\\OrderTotalRequest.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAUAAAA+AAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-03-29T10:06:45.914Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 11,
               "Title": "App.jsx",
-              "DocumentMoniker": "D:\\Coding\\React_and_ASP_Projects\\testapp\\testapp.client\\src\\App.jsx",
+              "DocumentMoniker": "D:\\Coding\\React_and_ASP_Projects\\ERP_Model\\testapp.client\\src\\App.jsx",
               "RelativeDocumentMoniker": "testapp.client\\src\\App.jsx",
-              "ToolTip": "D:\\Coding\\React_and_ASP_Projects\\testapp\\testapp.client\\src\\App.jsx",
+              "ToolTip": "D:\\Coding\\React_and_ASP_Projects\\ERP_Model\\testapp.client\\src\\App.jsx",
               "RelativeToolTip": "testapp.client\\src\\App.jsx",
               "ViewState": "AgIAAAAAAAAAAAAAAAAAAD8AAAAFAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.003663|",
